@@ -16,7 +16,8 @@ def index():
 @login_required
 def admin(username):
   user = User.query.filter_by(name=username).first_or_404()
-  return render_template('admin.html', user=user, title='Admin')
+  users = User.query.all()
+  return render_template('admin.html', user=user, title='Admin', users=users)
 
 @app.route('/supervisor/<username>')
 @login_required
